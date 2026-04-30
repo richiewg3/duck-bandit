@@ -11,6 +11,6 @@ export class UIScene extends Phaser.Scene {
 
   create(): void {
     this.hud = new HUD(this);
-    this.hud.setScore(0);
+    this.hud.update({ health: 100, diamonds: 0, fireCharges: 25 });
   }
 }
