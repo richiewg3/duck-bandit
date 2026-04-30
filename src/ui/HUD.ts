@@ -1,17 +1,39 @@
 import Phaser from 'phaser';
 
+type HudState = {
+  health: number;
+  diamonds: number;
+  fireCharges: number;
+};
+
 export class HUD {
-  private readonly scoreText: Phaser.GameObjects.Text;
+  private readonly healthText: Phaser.GameObjects.Text;
+  private readonly diamondsText: Phaser.GameObjects.Text;
+  private readonly fireText: Phaser.GameObjects.Text;
 
   constructor(scene: Phaser.Scene) {
-    this.scoreText = scene.add.text(16, 16, 'Score: 0', {
+    this.healthText = scene.add.text(16, 16, '', {
+      color: '#ffffff',
+      fontFamily: 'monospace',
+      fontSize: '20px'
+    }).setScrollFactor(0);
+
+    this.diamondsText = scene.add.text(16, 44, '', {
+      color: '#ffffff',
+      fontFamily: 'monospace',
+      fontSize: '20px'
+    }).setScrollFactor(0);
+
+    this.fireText = scene.add.text(16, 72, '', {
       color: '#ffffff',
       fontFamily: 'monospace',
       fontSize: '20px'
     }).setScrollFactor(0);
   }
 
-  setScore(score: number): void {
-    this.scoreText.setText(`Score: ${score}`);
+  update(state: HudState): void {
+    this.healthText.setText(`Health: ${state.health}`);
+    this.diamondsText.setText(`Diamonds: ${state.diamonds}`);
+    this.fireText.setText(`Fire: ${state.fireCharges}`);
   }
 }
